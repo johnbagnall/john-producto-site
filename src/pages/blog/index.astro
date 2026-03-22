@@ -1,0 +1,71 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "../../components/ui/card";
+import { Badge } from "../../components/ui/badge";
+import { getCollection } from "astro:content";
+
+const posts = (await getCollection("blog"))
+  .filter((post) => !post.data.draft)
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+
+function calculateReadingTime(content: string) {
+  const wordsPerMinute = 200;
+  const words = content.trim().split(/\s+/).length;
+  const minutes = Math.ceil(words / wordsPerMinute);
+  return minutes;
+}
+---
+
+<Layout title="Blog - Your Name" description="Thoughts on web development, programming, and technology">
+  <div class="container max-w-4xl mx-auto px-4 pt-28 pb-16">
+    <div class="mb-12">
+      <h1 class="text-4xl md:text-5xl font-bold tracking-tight mb-4">Blog</h1>
+      <p class="text-xl text-muted-foreground">
+        Thoughts on web development, programming, and technology
+      </p>
+    </div>
+
+    <div class="space-y-8">
+      {posts.map((post) => {
+        const readingTime = calculateReadingTime(post.body || "");
+
+        return (
+          <a href={`/blog/${post.id}`}>
+            <Card className="hover:bg-accent transition-colors">
+              <CardHeader>
+                <div class="flex items-center gap-2 text-sm text-muted-foreground mb-2">
+                  <time>
+                    {post.data.date.toLocaleDateString('en-US', {
+                      year: 'numeric',
+                      month: 'long',
+                      day: 'numeric'
+                    })}
+                  </time>
+                  <span>•</span>
+                  <span>{readingTime} min read</span>
+                </div>
+                <CardTitle className="text-2xl">{post.data.title}</CardTitle>
+                <CardDescription className="text-base">{post.data.description}</CardDescription>
+              </CardHeader>
+              {post.data.tags.length > 0 && (
+                <CardContent>
+                  <div class="flex flex-wrap gap-2">
+                    {post.data.tags.map((tag) => (
+                      <Badge variant="secondary">{tag}</Badge>
+                    ))}
+                  </div>
+                </CardContent>
+              )}
+            </Card>
+          </a>
+        );
+      })}
+    </div>
+
+    {posts.length === 0 && (
+      <div class="text-center py-12">
+        <p class="text-muted-foreground">No blog posts yet. Check back soon!</p>
+      </div>
+    )}
+  </div>
+</Layout>

@@ -1,0 +1,72 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "../../components/ui/card";
+import { Badge } from "../../components/ui/badge";
+import { Button } from "../../components/ui/button";
+import { getCollection } from "astro:content";
+import { ExternalLink, Github } from "lucide-react";
+
+const projects = (await getCollection("portfolio"))
+  .sort((a, b) => {
+    if (a.data.featured === b.data.featured) return 0;
+    return a.data.featured ? -1 : 1;
+  });
+---
+
+<Layout title="Portfolio - Your Name" description="A showcase of my projects and work">
+  <div class="container max-w-6xl mx-auto px-4 pt-28 pb-16">
+    <div class="mb-12">
+      <h1 class="text-4xl md:text-5xl font-bold tracking-tight mb-4">Portfolio</h1>
+      <p class="text-xl text-muted-foreground">
+        A showcase of projects I've built and worked on
+      </p>
+    </div>
+
+    <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+      {projects.map((project) => (
+        <Card className="flex flex-col">
+          <CardHeader>
+            <CardTitle className="flex items-center gap-2">
+              {project.data.title}
+              {project.data.featured && (
+                <Badge variant="default" className="ml-auto">Featured</Badge>
+              )}
+            </CardTitle>
+            <CardDescription>{project.data.description}</CardDescription>
+          </CardHeader>
+          <CardContent className="flex-1">
+            <div class="flex flex-wrap gap-2">
+              {project.data.tags.map((tag) => (
+                <Badge variant="secondary">{tag}</Badge>
+              ))}
+            </div>
+          </CardContent>
+          <CardFooter className="flex gap-2">
+            {project.data.liveUrl && (
+              <a href={project.data.liveUrl} target="_blank" rel="noopener noreferrer" class="flex-1">
+                <Button variant="default" className="w-full" size="sm">
+                  <ExternalLink className="mr-2 h-4 w-4" />
+                  Live Demo
+                </Button>
+              </a>
+            )}
+            {project.data.githubUrl && (
+              <a href={project.data.githubUrl} target="_blank" rel="noopener noreferrer" class="flex-1">
+                <Button variant="outline" className="w-full" size="sm">
+                  <Github className="mr-2 h-4 w-4" />
+                  Code
+                </Button>
+              </a>
+            )}
+          </CardFooter>
+        </Card>
+      ))}
+    </div>
+
+    {projects.length === 0 && (
+      <div class="text-center py-12">
+        <p class="text-muted-foreground">No projects yet. Check back soon!</p>
+      </div>
+    )}
+  </div>
+</Layout>

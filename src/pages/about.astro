@@ -1,0 +1,107 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { Card, CardContent, CardHeader, CardTitle } from "../components/ui/card";
+import { Button } from "../components/ui/button";
+---
+
+<Layout title="About - Your Name" description="Learn more about me and what I do">
+  <div class="container max-w-4xl mx-auto px-4 pt-28 pb-16">
+    <h1 class="text-4xl md:text-5xl font-bold tracking-tight mb-8">About Me</h1>
+
+    <div class="prose prose-slate dark:prose-invert max-w-none mb-12">
+      <p class="text-xl text-muted-foreground mb-6">
+        Hi! I'm a developer passionate about creating beautiful, functional web experiences.
+      </p>
+
+      <h2 class="text-2xl font-bold mb-4 text-foreground">Background</h2>
+      <p class="text-foreground mb-6">
+        I've been building for the web for several years, working with modern frameworks
+        and tools to create fast, accessible, and user-friendly applications. My focus is on
+        clean code, great user experiences, and continuous learning.
+      </p>
+
+      <h2 class="text-2xl font-bold mb-4 text-foreground">What I Do</h2>
+      <p class="text-foreground mb-6">
+        I specialize in full-stack web development, with expertise in React, TypeScript,
+        Node.js, and modern CSS frameworks. I love working on projects that challenge me
+        to learn new technologies and solve interesting problems.
+      </p>
+
+      <h2 class="text-2xl font-bold mb-4 text-foreground">Skills & Technologies</h2>
+    </div>
+
+    <div class="grid gap-6 md:grid-cols-2 mb-12">
+      <Card>
+        <CardHeader>
+          <CardTitle>Frontend</CardTitle>
+        </CardHeader>
+        <CardContent>
+          <ul class="space-y-2 text-muted-foreground">
+            <li>React / Next.js / Astro</li>
+            <li>TypeScript / JavaScript</li>
+            <li>Tailwind CSS / Shadcn UI</li>
+            <li>Responsive Design</li>
+          </ul>
+        </CardContent>
+      </Card>
+
+      <Card>
+        <CardHeader>
+          <CardTitle>Backend</CardTitle>
+        </CardHeader>
+        <CardContent>
+          <ul class="space-y-2 text-muted-foreground">
+            <li>Node.js / Express</li>
+            <li>PostgreSQL / MongoDB</li>
+            <li>REST APIs / GraphQL</li>
+            <li>Authentication & Security</li>
+          </ul>
+        </CardContent>
+      </Card>
+
+      <Card>
+        <CardHeader>
+          <CardTitle>Tools & Practices</CardTitle>
+        </CardHeader>
+        <CardContent>
+          <ul class="space-y-2 text-muted-foreground">
+            <li>Git / GitHub</li>
+            <li>CI/CD Pipelines</li>
+            <li>Testing (Jest, Vitest)</li>
+            <li>Agile Development</li>
+          </ul>
+        </CardContent>
+      </Card>
+
+      <Card>
+        <CardHeader>
+          <CardTitle>Other Interests</CardTitle>
+        </CardHeader>
+        <CardContent>
+          <ul class="space-y-2 text-muted-foreground">
+            <li>Technical Writing</li>
+            <li>Open Source</li>
+            <li>UI/UX Design</li>
+            <li>Performance Optimization</li>
+          </ul>
+        </CardContent>
+      </Card>
+    </div>
+
+    <div class="text-center bg-muted rounded-lg py-12 px-6">
+      <h2 class="text-2xl font-bold mb-4">Let's Work Together</h2>
+      <p class="text-muted-foreground mb-6 max-w-2xl mx-auto">
+        I'm always interested in hearing about new projects and opportunities.
+        Feel free to reach out if you'd like to collaborate or just chat about tech!
+      </p>
+      <div class="flex gap-4 justify-center">
+        <a href="mailto:your.email@example.com">
+          <Button>Email Me</Button>
+        </a>
+        <a href="https://github.com" target="_blank" rel="noopener noreferrer">
+          <Button variant="outline">GitHub</Button>
+        </a>
+      </div>
+    </div>
+  </div>
+</Layout>
