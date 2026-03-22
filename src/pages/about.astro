@@ -4,102 +4,166 @@ import { Card, CardContent, CardHeader, CardTitle } from "../components/ui/card"
 import { Button } from "../components/ui/button";
 ---
 
-<Layout title="About - Your Name" description="Learn more about me and what I do">
+<Layout title="About - John Bagnall" description="Senior Product Manager with 15 years in technology">
   <div class="container max-w-4xl mx-auto px-4 pt-28 pb-16">
-    <h1 class="text-4xl md:text-5xl font-bold tracking-tight mb-8">About Me</h1>
 
     <div class="prose prose-slate dark:prose-invert max-w-none mb-12">
-      <p class="text-xl text-muted-foreground mb-6">
-        Hi! I'm a developer passionate about creating beautiful, functional web experiences.
+      <h2 class="text-3xl font-bold mb-4 text-foreground">Professional Summary</h2>
+      <p class="text-foreground mb-6 leading-relaxed">
+        Senior Product Manager with 15 years in technology and 6+ years leading product and teams for B2B enterprise SaaS software, mainly cloud data platforms. Proven track record defining product vision, leading cross-functional delivery, and shipping complex enterprise products end-to-end - from customer discovery and solution design through to execution, measurement, and GTM enablement.
+      </p>
+      <p class="text-foreground mb-6 leading-relaxed">
+        Deep domain expertise across ELT/ETL, data quality, observability, governance, and developer experience, with hands-on AI product delivery. Combines technical fluency in SQL, Python, and cloud data architecture (Snowflake, Databricks, AWS, Azure) with strong stakeholder leadership across engineering, UX, sales, marketing and customer success.
       </p>
 
-      <h2 class="text-2xl font-bold mb-4 text-foreground">Background</h2>
-      <p class="text-foreground mb-6">
-        I've been building for the web for several years, working with modern frameworks
-        and tools to create fast, accessible, and user-friendly applications. My focus is on
-        clean code, great user experiences, and continuous learning.
-      </p>
-
-      <h2 class="text-2xl font-bold mb-4 text-foreground">What I Do</h2>
-      <p class="text-foreground mb-6">
-        I specialize in full-stack web development, with expertise in React, TypeScript,
-        Node.js, and modern CSS frameworks. I love working on projects that challenge me
-        to learn new technologies and solve interesting problems.
-      </p>
-
-      <h2 class="text-2xl font-bold mb-4 text-foreground">Skills & Technologies</h2>
+      <h2 class="text-3xl font-bold mb-6 mt-12 text-foreground">Key Achievements</h2>
+      <ul class="space-y-3 text-foreground">
+        <li>Pioneered a product-led growth motion by shipping in-product Snowflake warehouse provisioning (an industry first), reducing onboarding from ~3 days to ~5 minutes and eliminating SE dependency for all new trial activations.</li>
+        <li>Led award-winning data governance integrations with Collibra, Alation, and Atlan at Matillion, with EDF as a reference customer - establishing deep partner co-design relationships across the data governance ecosystem.</li>
+        <li>Unlocked $2m+ in enterprise pipeline in a single quarter by delivering key pair authentication for Snowflake, removing a security blocker for regulated accounts.</li>
+        <li>Reduced support requests by 32% by shipping a cloud-native observability and lineage product built on OpenLineage (open metadata standard), with self-service monitoring and troubleshooting workflows that replaced manual investigation for pipeline operations.</li>
+        <li>Shipped an AI-powered data quality product using AWS Bedrock and Anthropic Claude (RAG + persistent memory) for conversational profiling, scoring, and guided remediation.</li>
+      </ul>
     </div>
 
+    <h2 class="text-3xl font-bold mb-6 text-foreground">Skills</h2>
     <div class="grid gap-6 md:grid-cols-2 mb-12">
       <Card>
         <CardHeader>
-          <CardTitle>Frontend</CardTitle>
+          <CardTitle>Product Management</CardTitle>
         </CardHeader>
         <CardContent>
           <ul class="space-y-2 text-muted-foreground">
-            <li>React / Next.js / Astro</li>
-            <li>TypeScript / JavaScript</li>
-            <li>Tailwind CSS / Shadcn UI</li>
-            <li>Responsive Design</li>
+            <li>Product roadmap & prioritisation</li>
+            <li>Product-led growth</li>
+            <li>A/B testing & experimentation</li>
+            <li>OKRs/KPIs & north star metrics</li>
+            <li>Customer discovery & solution design</li>
+            <li>Stakeholder alignment</li>
+            <li>GTM & sales enablement</li>
           </ul>
         </CardContent>
       </Card>
 
       <Card>
         <CardHeader>
-          <CardTitle>Backend</CardTitle>
+          <CardTitle>AI & Machine Learning</CardTitle>
         </CardHeader>
         <CardContent>
           <ul class="space-y-2 text-muted-foreground">
-            <li>Node.js / Express</li>
-            <li>PostgreSQL / MongoDB</li>
-            <li>REST APIs / GraphQL</li>
-            <li>Authentication & Security</li>
+            <li>LLMs & RAG architecture (Bedrock)</li>
+            <li>Agentic workflows (LangChain, n8n)</li>
+            <li>AI evaluation & guardrails</li>
+            <li>MCP & prompt engineering</li>
           </ul>
         </CardContent>
       </Card>
 
       <Card>
         <CardHeader>
-          <CardTitle>Tools & Practices</CardTitle>
+          <CardTitle>Data & Cloud Platforms</CardTitle>
         </CardHeader>
         <CardContent>
           <ul class="space-y-2 text-muted-foreground">
-            <li>Git / GitHub</li>
-            <li>CI/CD Pipelines</li>
-            <li>Testing (Jest, Vitest)</li>
-            <li>Agile Development</li>
+            <li>ELT/ETL pipeline design</li>
+            <li>Snowflake, Databricks, Azure, Redshift</li>
+            <li>SQL, Python, dbt</li>
+            <li>Data quality & observability</li>
+            <li>Data governance (Collibra, Alation, Atlan)</li>
           </ul>
         </CardContent>
       </Card>
 
       <Card>
         <CardHeader>
-          <CardTitle>Other Interests</CardTitle>
+          <CardTitle>Developer Experience</CardTitle>
         </CardHeader>
         <CardContent>
           <ul class="space-y-2 text-muted-foreground">
-            <li>Technical Writing</li>
-            <li>Open Source</li>
-            <li>UI/UX Design</li>
-            <li>Performance Optimization</li>
+            <li>Language Server Protocol (LSP)</li>
+            <li>Code editors & API design</li>
+            <li>Developer productivity tooling</li>
+            <li>Headless CMS</li>
           </ul>
         </CardContent>
       </Card>
+    </div>
+
+    <h2 class="text-3xl font-bold mb-6 text-foreground">Professional Experience</h2>
+    <div class="space-y-8 mb-12">
+      <div>
+        <h3 class="text-2xl font-bold text-foreground">Senior Product Manager - SingleStore</h3>
+        <p class="text-muted-foreground mb-3">Aug 2025 - Present | Growth, Developer Experience (DX), MCP</p>
+        <ul class="space-y-2 text-foreground list-disc pl-6">
+          <li>Drove a 48% improvement in trial time-to-value and a 22% increase in activation rate across 3,000+ monthly sign-ups by identifying activation friction through direct customer discovery and shipping AI-led onboarding changes.</li>
+          <li>Shipped Language Server Protocol (LSP) capabilities for the SQL editor, reducing syntax-related support queries by 65% and improving developer productivity in build/test/iterate loops.</li>
+          <li>Defined SingleStore's MCP strategy and delivery plan with 5 early design partners, aligning engineering and GTM stakeholders on target agent-to-database scenarios, guardrails, and success metrics.</li>
+        </ul>
+      </div>
+
+      <div>
+        <h3 class="text-2xl font-bold text-foreground">Senior Product Manager - Matillion</h3>
+        <p class="text-muted-foreground mb-3">Aug 2021 - Aug 2025 | AI & Enterprise Data Platform Innovation (ETL/ELT)</p>
+        <ul class="space-y-2 text-foreground list-disc pl-6">
+          <li>Led strategic-customer adoption of a new SaaS ELT product with LSEG, TUI, and ServiceNow - co-designing solution patterns through joint workshops and prototyping that delivered ~20% runtime improvement on large datasets.</li>
+          <li>Shipped a cloud-native observability and lineage product built on OpenLineage with self-service monitoring and troubleshooting workflows, reducing support requests by 32%.</li>
+          <li>Pioneered a product-led growth motion by shipping in-product Snowflake warehouse provisioning (an industry first), reducing onboarding from ~3 days to ~5 minutes.</li>
+          <li>Led delivery of an AI-powered data quality product using AWS Bedrock and Claude Sonnet, implementing a RAG architecture with persistent memory that enabled conversational profiling, scoring, and guided remediation.</li>
+          <li>Delivered key pair authentication for Snowflake integration, unlocking $2m+ in enterprise pipeline in a single quarter.</li>
+          <li>Ran delivery governance across 3 engineering teams plus security and solution architecture, owning end-to-end GTM enablement for quarterly major releases.</li>
+        </ul>
+      </div>
+
+      <div>
+        <h3 class="text-2xl font-bold text-foreground">Product Owner - NEC Corporation</h3>
+        <p class="text-muted-foreground mb-3">Apr 2020 - Aug 2021 | Public Safety Software</p>
+        <ul class="space-y-2 text-foreground list-disc pl-6">
+          <li>Led legacy-to-SaaS transformation of 2 mission-critical police control room products (real-time streaming and mapping) serving 25 police forces across the UK.</li>
+          <li>Conducted 50+ user research sessions with police responders to improve situational awareness, translating operational constraints into prioritised user stories.</li>
+        </ul>
+      </div>
+
+      <div>
+        <h3 class="text-2xl font-bold text-foreground">Software Developer - Mainline Menswear</h3>
+        <p class="text-muted-foreground mb-3">May 2018 - Apr 2020 | E-commerce</p>
+        <ul class="space-y-2 text-foreground list-disc pl-6">
+          <li>Built a headless CMS and API layer using Vue.js for a retail e-commerce site serving 100,000+ monthly unique visitors, achieving 100% Lighthouse scores across performance and SEO.</li>
+        </ul>
+      </div>
+    </div>
+
+    <h2 class="text-3xl font-bold mb-6 text-foreground">Education & Certifications</h2>
+    <div class="mb-12">
+      <h3 class="text-xl font-bold text-foreground mb-2">Education</h3>
+      <ul class="space-y-1 text-foreground mb-6">
+        <li>B.A. Business Computing (1st Class Honours) - York St John University</li>
+        <li>DipHE Computing and IT - The Open University</li>
+      </ul>
+
+      <h3 class="text-xl font-bold text-foreground mb-2">Certifications</h3>
+      <ul class="space-y-1 text-muted-foreground">
+        <li>Reforge - Mastering Product Management</li>
+        <li>Azure Data Fundamentals</li>
+        <li>Professional Scrum Product Owner (PSPO I & II)</li>
+        <li>Professional Scrum Master (PSM I & II)</li>
+        <li>Matillion Associate Certification (METL and DPC)</li>
+        <li>End Point Assessor - British Computer Society</li>
+        <li>Mental Health First Aider</li>
+      </ul>
     </div>
 
     <div class="text-center bg-muted rounded-lg py-12 px-6">
       <h2 class="text-2xl font-bold mb-4">Let's Work Together</h2>
       <p class="text-muted-foreground mb-6 max-w-2xl mx-auto">
-        I'm always interested in hearing about new projects and opportunities.
-        Feel free to reach out if you'd like to collaborate or just chat about tech!
+        I'm always interested in hearing about new product opportunities and challenges.
+        Feel free to reach out if you'd like to collaborate!
       </p>
       <div class="flex gap-4 justify-center">
-        <a href="mailto:your.email@example.com">
+        <a href="mailto:jcbagnall@outlook.com">
           <Button>Email Me</Button>
         </a>
-        <a href="https://github.com" target="_blank" rel="noopener noreferrer">
-          <Button variant="outline">GitHub</Button>
+        <a href="https://linkedin.com/in/john-bagnall" target="_blank" rel="noopener noreferrer">
+          <Button variant="outline">LinkedIn</Button>
         </a>
       </div>
     </div>

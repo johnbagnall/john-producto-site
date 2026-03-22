@@ -14,7 +14,7 @@ const projects = (await getCollection("portfolio"))
 ---
 
 <Layout title="Portfolio - Your Name" description="A showcase of my projects and work">
-  <div class="container max-w-6xl mx-auto px-4 pt-28 pb-16">
+  <div class="container max-w-4xl mx-auto px-4 pt-28 pb-16">
     <div class="mb-12">
       <h1 class="text-4xl md:text-5xl font-bold tracking-tight mb-4">Portfolio</h1>
       <p class="text-xl text-muted-foreground">
@@ -24,42 +24,26 @@ const projects = (await getCollection("portfolio"))
 
     <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
       {projects.map((project) => (
-        <Card className="flex flex-col">
-          <CardHeader>
-            <CardTitle className="flex items-center gap-2">
-              {project.data.title}
-              {project.data.featured && (
-                <Badge variant="default" className="ml-auto">Featured</Badge>
-              )}
-            </CardTitle>
-            <CardDescription>{project.data.description}</CardDescription>
-          </CardHeader>
-          <CardContent className="flex-1">
-            <div class="flex flex-wrap gap-2">
-              {project.data.tags.map((tag) => (
-                <Badge variant="secondary">{tag}</Badge>
-              ))}
-            </div>
-          </CardContent>
-          <CardFooter className="flex gap-2">
-            {project.data.liveUrl && (
-              <a href={project.data.liveUrl} target="_blank" rel="noopener noreferrer" class="flex-1">
-                <Button variant="default" className="w-full" size="sm">
-                  <ExternalLink className="mr-2 h-4 w-4" />
-                  Live Demo
-                </Button>
-              </a>
-            )}
-            {project.data.githubUrl && (
-              <a href={project.data.githubUrl} target="_blank" rel="noopener noreferrer" class="flex-1">
-                <Button variant="outline" className="w-full" size="sm">
-                  <Github className="mr-2 h-4 w-4" />
-                  Code
-                </Button>
-              </a>
-            )}
-          </CardFooter>
-        </Card>
+        <a href={`/portfolio/${project.id}`} class="group">
+          <Card className="flex flex-col h-full transition-all hover:shadow-lg hover:border-primary/50">
+            <CardHeader>
+              <CardTitle className="flex items-center gap-2 group-hover:text-primary transition-colors">
+                {project.data.title}
+                {project.data.featured && (
+                  <Badge variant="default" className="ml-auto">Featured</Badge>
+                )}
+              </CardTitle>
+              <CardDescription>{project.data.description}</CardDescription>
+            </CardHeader>
+            <CardContent className="flex-1">
+              <div class="flex flex-wrap gap-2">
+                {project.data.tags && project.data.tags.map((tag) => (
+                  <Badge variant="secondary">{tag}</Badge>
+                ))}
+              </div>
+            </CardContent>
+          </Card>
+        </a>
       ))}
     </div>
 

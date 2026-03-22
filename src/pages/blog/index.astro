@@ -1,12 +1,15 @@
 ---
 import Layout from "../../layouts/Layout.astro";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "../../components/ui/card";
 import { Badge } from "../../components/ui/badge";
+import { ArrowRight } from "lucide-react";
 import { getCollection } from "astro:content";
 
 const posts = (await getCollection("blog"))
   .filter((post) => !post.data.draft)
   .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+
+// Get all unique tags
+const allTags = [...new Set(posts.flatMap(post => post.data.tags))].sort();
 
 function calculateReadingTime(content: string) {
   const wordsPerMinute = 200;
@@ -20,44 +23,62 @@ function calculateReadingTime(content: string) {
   <div class="container max-w-4xl mx-auto px-4 pt-28 pb-16">
     <div class="mb-12">
       <h1 class="text-4xl md:text-5xl font-bold tracking-tight mb-4">Blog</h1>
-      <p class="text-xl text-muted-foreground">
-        Thoughts on web development, programming, and technology
-      </p>
+
+      {allTags.length > 0 && (
+        <div class="flex flex-wrap gap-2" id="tag-filters">
+          <button
+            class="tag-filter active"
+            data-tag="all"
+          >
+            <Badge variant="default">All</Badge>
+          </button>
+          {allTags.map((tag) => (
+            <button
+              class="tag-filter"
+              data-tag={tag}
+            >
+              <Badge variant="secondary">{tag}</Badge>
+            </button>
+          ))}
+        </div>
+      )}
     </div>
 
-    <div class="space-y-8">
+    <div class="space-y-8" id="blog-posts">
       {posts.map((post) => {
         const readingTime = calculateReadingTime(post.body || "");
+        const postTags = post.data.tags.join(',');
 
         return (
-          <a href={`/blog/${post.id}`}>
-            <Card className="hover:bg-accent transition-colors">
-              <CardHeader>
-                <div class="flex items-center gap-2 text-sm text-muted-foreground mb-2">
-                  <time>
-                    {post.data.date.toLocaleDateString('en-US', {
-                      year: 'numeric',
-                      month: 'long',
-                      day: 'numeric'
-                    })}
-                  </time>
-                  <span>•</span>
-                  <span>{readingTime} min read</span>
-                </div>
-                <CardTitle className="text-2xl">{post.data.title}</CardTitle>
-                <CardDescription className="text-base">{post.data.description}</CardDescription>
-              </CardHeader>
-              {post.data.tags.length > 0 && (
-                <CardContent>
-                  <div class="flex flex-wrap gap-2">
-                    {post.data.tags.map((tag) => (
-                      <Badge variant="secondary">{tag}</Badge>
-                    ))}
-                  </div>
-                </CardContent>
-              )}
-            </Card>
-          </a>
+          <article class="space-y-2 pb-6 group relative blog-post" data-tags={postTags}>
+            <div class="flex items-center gap-2 text-sm text-muted-foreground">
+              <time>
+                {post.data.date.toLocaleDateString('en-US', {
+                  year: 'numeric',
+                  month: 'long',
+                  day: 'numeric'
+                })}
+              </time>
+              <span>•</span>
+              <span>{readingTime} min read</span>
+            </div>
+            <div class="flex items-center justify-between">
+              <a href={`/blog/${post.id}`}>
+                <h2 class="text-2xl font-bold group-hover:underline">{post.data.title}</h2>
+              </a>
+              <a href={`/blog/${post.id}`} class="opacity-0 group-hover:opacity-100 transition-opacity border border-gray-300 rounded-full p-2 hover:border-gray-900">
+                <ArrowRight className="w-4 h-4" client:load />
+              </a>
+            </div>
+            <p class="text-base text-muted-foreground">{post.data.description}</p>
+            {post.data.tags.length > 0 && (
+              <div class="flex flex-wrap gap-2 pt-2">
+                {post.data.tags.map((tag) => (
+                  <Badge variant="secondary">{tag}</Badge>
+                ))}
+              </div>
+            )}
+          </article>
         );
       })}
     </div>
@@ -69,3 +90,47 @@ function calculateReadingTime(content: string) {
     )}
   </div>
 </Layout>
+
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const filterButtons = document.querySelectorAll('.tag-filter');
+    const blogPosts = document.querySelectorAll('.blog-post');
+
+    filterButtons.forEach(button => {
+      button.addEventListener('click', () => {
+        const selectedTag = button.getAttribute('data-tag');
+
+        // Update active state
+        filterButtons.forEach(btn => btn.classList.remove('active'));
+        button.classList.add('active');
+
+        // Filter posts
+        blogPosts.forEach(post => {
+          const postTags = post.getAttribute('data-tags');
+
+          if (selectedTag === 'all' || postTags.includes(selectedTag)) {
+            post.style.display = 'block';
+          } else {
+            post.style.display = 'none';
+          }
+        });
+      });
+    });
+  });
+</script>
+
+<style>
+  .tag-filter {
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .tag-filter:hover {
+    transform: scale(1.05);
+  }
+
+  .tag-filter.active span {
+    background-color: black !important;
+    color: white !important;
+  }
+</style>
